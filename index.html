@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipe Cleaner Creations Gallery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Caveat (handwritten Polaroid) & Nunito (clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        hand: ['"Caveat"', 'cursive'],
+                        sans: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        craft: {
+                            bg: '#f5efe6',        // Warm dotted craft paper
+                            header: '#faf6ef',    // Soft ivory top bar
+                            surface: '#ffffff',   // Polaroid white frame
+                            border: '#e5dacb',    // Warm paper border
+                            text: '#2e2925',      // Charcoal ink
+                            muted: '#7c7065',     // Soft taupe
+                            rose: '#be6a58',      // Terracotta active pill/btn
+                            roseDark: '#a55645',
+                            olive: '#7d8a6f',     // Muted olive botanical
+                            lavender: '#efeaf5',
+                            lavenderText: '#6f5f87',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f5efe6;
+            background-image: radial-gradient(#d8cbb8 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #2e2925;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Classic Polaroid Scrapbook photo card */
+        .polaroid-card {
+            background: #ffffff;
+            padding: 14px 14px 22px 14px;
+            border: 1px solid #e8dfd2;
+            border-radius: 3px;
+            box-shadow: 0 8px 20px -8px rgba(46, 41, 37, 0.14);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+        }
+
+        .polaroid-card:nth-child(odd) {
+            transform: rotate(-1.3deg);
+        }
+
+        .polaroid-card:nth-child(even) {
+            transform: rotate(1.3deg);
+        }
+
+        .polaroid-card:hover {
+            transform: rotate(0deg) translateY(-5px) scale(1.015);
+            box-shadow: 0 16px 30px -10px rgba(46, 41, 37, 0.22);
+            z-index: 10;
+        }
+
+        /* Masking tape strip pinned at top center */
+        .washi-tape {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.5deg);
+            width: 72px;
+            height: 22px;
+            background: rgba(219, 200, 170, 0.72);
+            border: 1px solid rgba(196, 175, 142, 0.4);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        .polaroid-card:nth-child(even) .washi-tape {
+            transform: translateX(-50%) rotate(2deg);
+        }
+
+        /* Subtle toast animation */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translate(-50%, 10px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-show {
+            animation: fadeUp 0.22s ease forwards;
+        }
+
+        /* Hide scrollbars cleanly where needed */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation / Full-width Scrapbook Header -->
+    <header class="w-full bg-craft-header/95 backdrop-blur-sm border-b border-craft-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="flex items-center gap-3.5 min-w-0">
+                <!-- Circular Botanical Icon -->
+                <div class="w-11 h-11 rounded-full bg-craft-bg border border-craft-border flex items-center justify-center shrink-0 text-craft-rose">
+                    <i class="fa-solid fa-seedling text-base"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 id="galleryTitle" class="font-hand text-3xl sm:text-4xl font-bold text-craft-text leading-none">
+                            Pipe Cleaner Creations Gallery
+                        </h1>
+                        <!-- Edit Title/Bio Button (Owner only) -->
+                        <button id="editProfileBtn" type="button" title="Edit gallery title & bio"
+                            class="owner-only hidden w-7 h-7 rounded-full hover:bg-craft-bg text-craft-muted hover:text-craft-rose flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-pen text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="mt-0.5 text-xs sm:text-sm text-craft-muted truncate">
+                        <span id="galleryBio">Handmade fuzzy wire flowers &amp; whimsical keepsakes</span>
+                        <span class="mx-1.5 text-craft-rose">&bull;</span>
+                        <span id="headerCountLabel">0 creations</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+                <button id="shareLinkBtn" type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-craft-surface hover:bg-craft-bg text-craft-text border border-craft-border text-sm font-semibold shadow-sm transition-colors">
+                    <i class="fa-solid fa-link text-craft-muted text-xs"></i>
+                    <span>Share Link</span>
+                </button>
+
+                <!-- Add Photo (Owner only) -->
+                <button id="openAddModalBtn" type="button"
+                    class="owner-only hidden inline-flex items-center gap-2 px-5 py-2 rounded-full bg-craft-rose hover:bg-craft-roseDark text-white text-sm font-bold shadow-sm transition-colors">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    <span>Add Photo</span>
+                </button>
+
+                <!-- Owner Login / Logout -->
+                <button id="ownerAuthBtn" type="button" title="Owner login"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-craft-surface hover:bg-craft-bg text-craft-muted hover:text-craft-text border border-craft-border text-sm font-semibold transition-colors">
+                    <i id="ownerAuthIcon" class="fa-solid fa-lock text-xs"></i>
+                    <span id="ownerAuthLabel">Owner</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Decorative Divider & Centered Category Filter Pills -->
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-2">
+        <div class="flex items-center justify-center gap-3 mb-5 text-craft-muted/60">
+            <span class="w-24 sm:w-32 h-px bg-craft-border"></span>
+            <i class="fa-solid fa-leaf text-xs"></i>
+            <span class="w-24 sm:w-32 h-px bg-craft-border"></span>
+        </div>
+
+        <div class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pb-2" id="categoryFilters">
+            <button data-category="All" class="cat-pill active px-4 py-1.5 rounded-full text-sm font-bold transition-colors bg-craft-rose text-white whitespace-nowrap shadow-sm">
+                All
+            </button>
+            <button data-category="Flowers" class="cat-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
+                Flowers
+            </button>
+            <button data-category="Bouquets" class="cat-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
+                Bouquets
+            </button>
+            <button data-category="Keychains" class="cat-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
+                Keychains
+            </button>
+            <button data-category="Animals" class="cat-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
+                Animals
+            </button>
+            <button data-category="Decor" class="cat-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
+                Decor
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Gallery Grid -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pb-16">
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 sm:gap-9 pt-6">
+            <!-- Polaroid cards are rendered here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-20 px-4">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-craft-surface border border-craft-border flex items-center justify-center text-craft-muted">
+                <i class="fa-regular fa-images text-2xl"></i>
+            </div>
+            <h3 class="font-hand text-3xl font-bold text-craft-text">No creations here yet</h3>
+            <p class="text-sm text-craft-muted mt-1">Try another category, or log in as Owner to pin your first Polaroid!</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-xs text-craft-muted border-t border-craft-border/60 bg-craft-surface/40">
+        <span id="photoCountLabel">0 creations</span> &bull; Handmade Pipe Cleaner Gallery
+    </footer>
+
+    <!-- Lightbox Viewer Modal -->
+    <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-[#2b241d]/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <button id="closeLightboxBtn" type="button" aria-label="Close viewer"
+            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <button id="prevPhotoBtn" type="button" aria-label="Previous photo"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button id="nextPhotoBtn" type="button" aria-label="Next photo"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="bg-craft-surface rounded-sm p-3 sm:p-4 pb-6 max-w-2xl w-full shadow-2xl border border-craft-border">
+            <div class="w-full aspect-[4/3] bg-craft-bg overflow-hidden rounded-sm flex items-center justify-center">
+                <img id="lightboxImg" src="" alt="" class="w-full h-full object-contain bg-[#f7f2ea]">
+            </div>
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 px-1">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 id="lightboxTitle" class="font-hand text-3xl font-bold text-craft-text leading-tight"></h2>
+                        <span id="lightboxCategory" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-craft-bg text-craft-olive border border-craft-border"></span>
+                    </div>
+                    <p id="lightboxDesc" class="text-sm text-craft-muted mt-1"></p>
+                </div>
+                <button id="deletePhotoBtn" type="button"
+                    class="owner-only hidden shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 text-xs font-bold transition-colors">
+                    <i class="fa-regular fa-trash-can"></i>
+                    <span>Delete</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Photo Modal (Owner Only) -->
+    <div id="addPhotoModal" class="hidden fixed inset-0 z-50 bg-[#2b241d]/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-craft-surface rounded-2xl border border-craft-border shadow-xl w-full max-w-md max-h-[92vh] overflow-y-auto p-6">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="font-hand text-3xl font-bold text-craft-text">Pin a New Creation</h2>
+                <button id="closeAddModalBtn" type="button" class="w-8 h-8 rounded-full hover:bg-craft-bg text-craft-muted flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="addPhotoForm" class="space-y-4">
+                <!-- Photo Upload or URL -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-2">Photo *</label>
+                    <label for="photoFileInput"
+                        class="flex flex-col items-center justify-center border-2 border-dashed border-craft-border hover:border-craft-rose rounded-xl p-5 bg-craft-bg cursor-pointer transition-colors text-center">
+                        <img id="uploadPreview" src="" alt="Preview" class="hidden max-h-40 rounded-lg mb-2 object-cover shadow-sm">
+                        <div id="uploadPlaceholder" class="text-craft-muted">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-craft-rose mb-1"></i>
+                            <p class="text-sm font-semibold text-craft-text">Tap to upload a photo</p>
+                            <p class="text-xs mt-0.5">JPG, PNG, or WEBP</p>
+                        </div>
+                    </label>
+                    <input id="photoFileInput" type="file" accept="image/*" class="hidden">
+
+                    <div class="flex items-center gap-2 my-2.5 text-[11px] text-craft-muted">
+                        <span class="flex-1 h-px bg-craft-border"></span>
+                        <span>OR PASTE IMAGE URL</span>
+                        <span class="flex-1 h-px bg-craft-border"></span>
+                    </div>
+                    <input id="photoUrlInput" type="url" placeholder="https://..."
+                        class="w-full px-3.5 py-2 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text">
+                </div>
+
+                <div>
+                    <label for="photoTitleInput" class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-1">Creation Title *</label>
+                    <input id="photoTitleInput" type="text" required placeholder="e.g., Red Hibiscus"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text">
+                </div>
+
+                <div>
+                    <label for="photoCategoryInput" class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-1">Category *</label>
+                    <select id="photoCategoryInput"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text">
+                        <option value="Flowers">Flowers</option>
+                        <option value="Bouquets">Bouquets</option>
+                        <option value="Keychains">Keychains</option>
+                        <option value="Animals">Animals</option>
+                        <option value="Decor">Decor</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="photoDescInput" class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-1">Short Description</label>
+                    <textarea id="photoDescInput" rows="2" placeholder="Tell people about the colors, size, or how you made it..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text"></textarea>
+                </div>
+
+                <button type="submit" id="savePhotoBtn"
+                    class="w-full py-2.5 rounded-xl bg-craft-rose hover:bg-craft-roseDark text-white font-bold text-sm shadow-sm transition-colors">
+                    Save to Scrapbook
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Title & Bio Modal (Owner Only) -->
+    <div id="editProfileModal" class="hidden fixed inset-0 z-50 bg-[#2b241d]/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-craft-surface rounded-2xl border border-craft-border shadow-xl w-full max-w-md p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="font-hand text-3xl font-bold text-craft-text">Edit Gallery Details</h2>
+                <button id="closeEditProfileBtn" type="button" class="w-8 h-8 rounded-full hover:bg-craft-bg text-craft-muted flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="editProfileForm" class="space-y-4">
+                <div>
+                    <label for="editTitleInput" class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-1">Gallery Title</label>
+                    <input id="editTitleInput" type="text" required
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text">
+                </div>
+                <div>
+                    <label for="editBioInput" class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-1">Bio / Tagline</label>
+                    <textarea id="editBioInput" rows="2"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text"></textarea>
+                </div>
+                <button type="submit"
+                    class="w-full py-2.5 rounded-xl bg-craft-rose hover:bg-craft-roseDark text-white font-bold text-sm transition-colors">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Owner Login Modal -->
+    <div id="ownerLoginModal" class="hidden fixed inset-0 z-50 bg-[#2b241d]/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-craft-surface rounded-2xl border border-craft-border shadow-xl w-full max-w-xs p-6">
+            <div class="w-11 h-11 mx-auto mb-3 rounded-full bg-craft-bg border border-craft-border flex items-center justify-center text-craft-rose">
+                <i class="fa-solid fa-key"></i>
+            </div>
+            <h2 class="font-hand text-3xl font-bold text-craft-text text-center leading-none mb-2">Owner Access</h2>
+            <p class="text-xs text-craft-muted text-center mb-4">Enter your passcode to add, edit, or delete photos. Viewers can browse without logging in.</p>
+            <form id="ownerLoginForm">
+                <input type="password" id="ownerPinInput" placeholder="Enter passcode"
+                    class="w-full px-4 py-2.5 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text text-center tracking-widest mb-2">
+                <p id="ownerPinError" class="hidden text-xs text-rose-600 text-center mb-3">Incorrect passcode. Try again.</p>
+                <div class="flex gap-2 mt-3">
+                    <button type="button" id="cancelOwnerLoginBtn"
+                        class="flex-1 py-2 rounded-xl bg-craft-bg hover:bg-[#eae2d3] text-craft-text text-sm font-semibold border border-craft-border transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="flex-1 py-2 rounded-xl bg-craft-rose hover:bg-craft-roseDark text-white text-sm font-bold transition-colors">
+                        Unlock
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal (replaces native confirm) -->
+    <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-[#2b241d]/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-craft-surface rounded-2xl border border-craft-border shadow-xl w-full max-w-xs p-6 text-center">
+            <div class="w-11 h-11 mx-auto mb-3 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600">
+                <i class="fa-regular fa-trash-can"></i>
+            </div>
+            <h3 class="font-hand text-3xl font-bold text-craft-text leading-none mb-2">Delete photo?</h3>
+            <p class="text-xs text-craft-muted mb-5">This creation will be removed from your gallery.</p>
+            <div class="flex gap-2">
+                <button type="button" id="cancelDeleteBtn"
+                    class="flex-1 py-2 rounded-xl bg-craft-bg hover:bg-[#eae2d3] text-craft-text text-sm font-semibold border border-craft-border transition-colors">
+                    Cancel
+                </button>
+                <button type="button" id="confirmDeleteBtn"
+                    class="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition-colors">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-craft-text text-craft-surface text-xs font-bold shadow-lg">
+        <span id="toastMessage">Done!</span>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. CONFIGURATION & INITIAL SAMPLE DATA
+           Change OWNER_PIN below to your own secret passcode before
+           uploading index.html to GitHub.
+        ========================================================= */
+        const OWNER_PIN = '1234';
+        const STORAGE_KEY_PHOTOS = 'pipecleaner_gallery_photos_v1';
+        const STORAGE_KEY_PROFILE = 'pipecleaner_gallery_profile_v1';
+        const STORAGE_KEY_OWNER = 'pipecleaner_gallery_is_owner_v1';
+
+        const DEFAULT_PROFILE = {
+            title: 'Pipe Cleaner Creations',
+            bio: 'Handmade fuzzy flowers, charms, and tiny keepsakes twisted with love.'
+        };
+
+        // Starter samples shown only if localStorage is completely empty
+        const SAMPLE_CREATIONS = [
+            {
+                id: 'sample-1',
+                title: 'Red Hibiscus',
+                category: 'Flowers',
+                description: 'Handmade vibrant red pipe cleaner hibiscus with a delicate yellow stamen and a deep green fuzzy leaf.',
+                image: 'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'sample-2',
+                title: 'Pastel Daisy Bouquet',
+                category: 'Bouquets',
+                description: 'A cheerful bundle of handmade daisies wrapped in kraft paper.',
+                image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        /* =========================================================
+           2. APPLICATION STATE & STORAGE HELPERS
+        ========================================================= */
+        let photos = [];
+        let profile = { ...DEFAULT_PROFILE };
+        let activeCategory = 'All';
+        let currentLightboxIndex = -1;
+        let pendingDeleteId = null;
+        let pendingUploadedDataUrl = '';
+        let isOwner = false;
+
+        function loadState() {
+            try {
+                const savedPhotos = localStorage.getItem(STORAGE_KEY_PHOTOS);
+                photos = savedPhotos ? JSON.parse(savedPhotos) : [...SAMPLE_CREATIONS];
+                if (!Array.isArray(photos)) photos = [...SAMPLE_CREATIONS];
+            } catch (e) {
+                photos = [...SAMPLE_CREATIONS];
+            }
+
+            try {
+                const savedProfile = localStorage.getItem(STORAGE_KEY_PROFILE);
+                profile = savedProfile ? { ...DEFAULT_PROFILE, ...JSON.parse(savedProfile) } : { ...DEFAULT_PROFILE };
+            } catch (e) {
+                profile = { ...DEFAULT_PROFILE };
+            }
+
+            try {
+                isOwner = localStorage.getItem(STORAGE_KEY_OWNER) === 'true';
+            } catch (e) {
+                isOwner = false;
+            }
+        }
+
+        function savePhotos() {
+            try {
+                localStorage.setItem(STORAGE_KEY_PHOTOS, JSON.stringify(photos));
+            } catch (e) {
+                showToast('Storage full! Try using smaller photos or image URLs.');
+            }
+        }
+
+        function saveProfile() {
+            try {
+                localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(profile));
+            } catch (e) {
+                console.error('Could not save profile:', e);
+            }
+        }
+
+        /* =========================================================
+           3. UI HELPERS (Toast, Owner Mode, Image Compression)
+        ========================================================= */
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+            toast.classList.remove('hidden', 'toast-show');
+            void toast.offsetWidth; // trigger reflow
+            toast.classList.add('toast-show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        function updateOwnerUI() {
+            document.querySelectorAll('.owner-only').forEach(el => {
+                el.classList.toggle('hidden', !isOwner);
+            });
+
+            const authIcon = document.getElementById('ownerAuthIcon');
+            const authLabel = document.getElementById('ownerAuthLabel');
+            const authBtn = document.getElementById('ownerAuthBtn');
+
+            if (isOwner) {
+                authIcon.className = 'fa-solid fa-lock-open text-xs text-craft-olive';
+                authLabel.textContent = 'Log out';
+                authBtn.title = 'Exit Owner Mode';
+            } else {
+                authIcon.className = 'fa-solid fa-lock text-xs';
+                authLabel.textContent = 'Owner';
+                authBtn.title = 'Owner login';
+            }
+
+            renderGallery();
+        }
+
+        function compressImage(file, maxWidth = 900, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Failed to read file'));
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Invalid image'));
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function getFilteredPhotos() {
+            if (activeCategory === 'All') return photos;
+            return photos.filter(p => p.category === activeCategory);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str || '';
+            return div.innerHTML;
+        }
+
+        /* =========================================================
+           4. RENDER GALLERY & PROFILE
+        ========================================================= */
+        function renderProfile() {
+            document.getElementById('galleryTitle').textContent = profile.title;
+            document.getElementById('galleryBio').textContent = profile.bio;
+            document.title = profile.title;
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            const emptyState = document.getElementById('emptyState');
+            const filtered = getFilteredPhotos();
+
+            const countText = `${photos.length} ${photos.length === 1 ? 'creation' : 'creations'}`;
+            document.getElementById('photoCountLabel').textContent = countText;
+            const headerCount = document.getElementById('headerCountLabel');
+            if (headerCount) headerCount.textContent = countText;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            const badgeColors = {
+                Bouquets: 'bg-[#e9ede4] text-[#5e6a54] border-[#d4dccd]',
+                Flowers: 'bg-[#f6e8e5] text-[#a05b4d] border-[#e6cec9]',
+                Keychains: 'bg-[#f1ede5] text-[#736857] border-[#dfd8cb]',
+                Animals: 'bg-[#efeaf5] text-[#6f5f87] border-[#ddd4ea]',
+                Decor: 'bg-[#f3eee9] text-[#73685f] border-[#e1d8cf]'
+            };
+
+            grid.innerHTML = filtered.map((photo, index) => {
+                const badgeClass = badgeColors[photo.category] || 'bg-craft-bg text-craft-muted border-craft-border';
+                return `
+                <article class="polaroid-card cursor-pointer group" data-index="${index}">
+                    <div class="washi-tape"></div>
+
+                    <!-- Owner-only quick delete button -->
+                    ${isOwner ? `
+                        <button type="button" data-delete-id="${escapeHtml(photo.id)}" title="Delete photo"
+                            class="card-delete-btn absolute top-5 right-5 z-20 w-8 h-8 rounded-full bg-white/95 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 shadow-sm flex items-center justify-center transition-colors">
+                            <i class="fa-regular fa-trash-can text-xs"></i>
+                        </button>
+                    ` : ''}
+
+                    <div class="w-full aspect-square bg-craft-bg overflow-hidden border border-[#ece4d8]">
+                        <img src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.title)}"
+                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            loading="lazy">
+                    </div>
+
+                    <div class="pt-4 text-center px-1">
+                        <h3 class="font-hand text-3xl font-bold text-craft-text leading-none truncate">
+                            ${escapeHtml(photo.title)}
+                        </h3>
+                        ${photo.description ? `
+                            <p class="mt-1.5 text-xs text-craft-muted truncate px-1">
+                                ${escapeHtml(photo.description)}
+                            </p>
+                        ` : ''}
+                        <span class="inline-block mt-2.5 px-3 py-0.5 rounded-full border text-[11px] font-bold ${badgeClass}">
+                            ${escapeHtml(photo.category)}
+                        </span>
+                    </div>
+                </article>
+            `;
+            }).join('');
+
+            // Card click -> open lightbox
+            grid.querySelectorAll('.polaroid-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.card-delete-btn')) return;
+                    const idx = Number(card.getAttribute('data-index'));
+                    openLightbox(idx);
+                });
+            });
+
+            // Quick delete button click
+            grid.querySelectorAll('.card-delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = btn.getAttribute('data-delete-id');
+                    requestDeletePhoto(id);
+                });
+            });
+        }
+
+        /* =========================================================
+           5. LIGHTBOX CONTROLS
+        ========================================================= */
+        function openLightbox(index) {
+            const filtered = getFilteredPhotos();
+            if (index < 0 || index >= filtered.length) return;
+            currentLightboxIndex = index;
+            const photo = filtered[index];
+
+            document.getElementById('lightboxImg').src = photo.image;
+            document.getElementById('lightboxImg').alt = photo.title;
+            document.getElementById('lightboxTitle').textContent = photo.title;
+            document.getElementById('lightboxCategory').textContent = photo.category;
+            document.getElementById('lightboxDesc').textContent = photo.description || '';
+
+            const deleteBtn = document.getElementById('deletePhotoBtn');
+            deleteBtn.style.display = isOwner ? 'inline-flex' : 'none';
+            deleteBtn.setAttribute('data-id', photo.id);
+
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            currentLightboxIndex = -1;
+        }
+
+        function showPrevPhoto() {
+            const filtered = getFilteredPhotos();
+            if (filtered.length === 0) return;
+            const nextIdx = (currentLightboxIndex - 1 + filtered.length) % filtered.length;
+            openLightbox(nextIdx);
+        }
+
+        function showNextPhoto() {
+            const filtered = getFilteredPhotos();
+            if (filtered.length === 0) return;
+            const nextIdx = (currentLightboxIndex + 1) % filtered.length;
+            openLightbox(nextIdx);
+        }
+
+        /* =========================================================
+           6. DELETE FLOW (Custom Modal, No native confirm)
+        ========================================================= */
+        function requestDeletePhoto(id) {
+            if (!isOwner || !id) return;
+            pendingDeleteId = id;
+            document.getElementById('deleteConfirmModal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            document.getElementById('deleteConfirmModal').classList.add('hidden');
+        }
+
+        function confirmDeletePhoto() {
+            if (!pendingDeleteId) return;
+            photos = photos.filter(p => p.id !== pendingDeleteId);
+            savePhotos();
+            closeDeleteModal();
+            closeLightbox();
+            renderGallery();
+            showToast('Photo deleted');
+        }
+
+        /* =========================================================
+           7. EVENT LISTENERS
+        ========================================================= */
+        // Category filters
+        document.getElementById('categoryFilters').addEventListener('click', (e) => {
+            const btn = e.target.closest('.cat-pill');
+            if (!btn) return;
+            activeCategory = btn.getAttribute('data-category');
+
+            document.querySelectorAll('.cat-pill').forEach(p => {
+                p.classList.remove('active', 'bg-craft-rose', 'text-white', 'font-bold', 'shadow-sm');
+                p.classList.add('bg-craft-surface', 'text-craft-text', 'hover:bg-craft-bg', 'border', 'border-craft-border', 'font-semibold');
+            });
+            btn.classList.remove('bg-craft-surface', 'text-craft-text', 'hover:bg-craft-bg', 'border', 'border-craft-border', 'font-semibold');
+            btn.classList.add('active', 'bg-craft-rose', 'text-white', 'font-bold', 'shadow-sm');
+
+            renderGallery();
+        });
+
+        // Share Link button
+        document.getElementById('shareLinkBtn').addEventListener('click', async () => {
+            const url = window.location.href;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(url);
+                } else {
+                    const temp = document.createElement('textarea');
+                    temp.value = url;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                }
+                showToast('Link copied! Share it anywhere.');
+            } catch (err) {
+                showToast('Could not copy link automatically.');
+            }
+        });
+
+        // Owner Auth button
+        document.getElementById('ownerAuthBtn').addEventListener('click', () => {
+            if (isOwner) {
+                isOwner = false;
+                try { localStorage.removeItem(STORAGE_KEY_OWNER); } catch (e) {}
+                updateOwnerUI();
+                showToast('Switched to Viewer Mode');
+            } else {
+                document.getElementById('ownerPinInput').value = '';
+                document.getElementById('ownerPinError').classList.add('hidden');
+                document.getElementById('ownerLoginModal').classList.remove('hidden');
+                document.getElementById('ownerPinInput').focus();
+            }
+        });
+
+        document.getElementById('cancelOwnerLoginBtn').addEventListener('click', () => {
+            document.getElementById('ownerLoginModal').classList.add('hidden');
+        });
+
+        document.getElementById('ownerLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = document.getElementById('ownerPinInput').value.trim();
+            if (entered === OWNER_PIN) {
+                isOwner = true;
+                try { localStorage.setItem(STORAGE_KEY_OWNER, 'true'); } catch (err) {}
+                document.getElementById('ownerLoginModal').classList.add('hidden');
+                updateOwnerUI();
+                showToast('Owner Mode unlocked!');
+            } else {
+                document.getElementById('ownerPinError').classList.remove('hidden');
+            }
+        });
+
+        // Add Photo Modal
+        document.getElementById('openAddModalBtn').addEventListener('click', () => {
+            pendingUploadedDataUrl = '';
+            document.getElementById('addPhotoForm').reset();
+            document.getElementById('uploadPreview').classList.add('hidden');
+            document.getElementById('uploadPlaceholder').classList.remove('hidden');
+            document.getElementById('addPhotoModal').classList.remove('hidden');
+        });
+
+        document.getElementById('closeAddModalBtn').addEventListener('click', () => {
+            document.getElementById('addPhotoModal').classList.add('hidden');
+        });
+
+        document.getElementById('photoFileInput').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                pendingUploadedDataUrl = await compressImage(file);
+                const preview = document.getElementById('uploadPreview');
+                preview.src = pendingUploadedDataUrl;
+                preview.classList.remove('hidden');
+                document.getElementById('uploadPlaceholder').classList.add('hidden');
+            } catch (err) {
+                showToast('Could not read that image.');
+            }
+        });
+
+        document.getElementById('addPhotoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const urlInput = document.getElementById('photoUrlInput').value.trim();
+            const imageSrc = pendingUploadedDataUrl || urlInput;
+
+            if (!imageSrc) {
+                showToast('Please upload a photo or paste an image URL.');
+                return;
+            }
+
+            const newPhoto = {
+                id: 'photo-' + Date.now(),
+                title: document.getElementById('photoTitleInput').value.trim(),
+                category: document.getElementById('photoCategoryInput').value,
+                description: document.getElementById('photoDescInput').value.trim(),
+                image: imageSrc
+            };
+
+            photos.unshift(newPhoto);
+            savePhotos();
+            document.getElementById('addPhotoModal').classList.add('hidden');
+            activeCategory = 'All';
+            document.querySelectorAll('.cat-pill').forEach(p => {
+                const isAll = p.getAttribute('data-category') === 'All';
+                p.classList.toggle('active', isAll);
+                p.classList.toggle('bg-craft-rose', isAll);
+                p.classList.toggle('text-white', isAll);
+                p.classList.toggle('font-bold', isAll);
+                p.classList.toggle('shadow-sm', isAll);
+                p.classList.toggle('bg-craft-surface', !isAll);
+                p.classList.toggle('text-craft-text', !isAll);
+                p.classList.toggle('hover:bg-craft-bg', !isAll);
+                p.classList.toggle('border', !isAll);
+                p.classList.toggle('border-craft-border', !isAll);
+                p.classList.toggle('font-semibold', !isAll);
+            });
+            renderGallery();
+            showToast('Creation added to gallery!');
+        });
+
+        // Edit Profile Modal
+        document.getElementById('editProfileBtn').addEventListener('click', () => {
+            document.getElementById('editTitleInput').value = profile.title;
+            document.getElementById('editBioInput').value = profile.bio;
+            document.getElementById('editProfileModal').classList.remove('hidden');
+        });
+
+        document.getElementById('closeEditProfileBtn').addEventListener('click', () => {
+            document.getElementById('editProfileModal').classList.add('hidden');
+        });
+
+        document.getElementById('editProfileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            profile.title = document.getElementById('editTitleInput').value.trim() || DEFAULT_PROFILE.title;
+            profile.bio = document.getElementById('editBioInput').value.trim();
+            saveProfile();
+            renderProfile();
+            document.getElementById('editProfileModal').classList.add('hidden');
+            showToast('Gallery details updated!');
+        });
+
+        // Lightbox controls
+        document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+        document.getElementById('prevPhotoBtn').addEventListener('click', showPrevPhoto);
+        document.getElementById('nextPhotoBtn').addEventListener('click', showNextPhoto);
+        document.getElementById('deletePhotoBtn').addEventListener('click', () => {
+            const id = document.getElementById('deletePhotoBtn').getAttribute('data-id');
+            requestDeletePhoto(id);
+        });
+
+        document.getElementById('lightboxModal').addEventListener('click', (e) => {
+            if (e.target.id === 'lightboxModal') closeLightbox();
+        });
+
+        // Delete confirm modal buttons
+        document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+        document.getElementById('confirmDeleteBtn').addEventListener('click', confirmDeletePhoto);
+
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightboxModal').classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showPrevPhoto();
+            if (e.key === 'ArrowRight') showNextPhoto();
+        });
+
+        /* =========================================================
+           8. INITIALIZE APP
+        ========================================================= */
+        loadState();
+        renderProfile();
+        updateOwnerUI();
+    </script>
+</body>
+</html>

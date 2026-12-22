@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
+        // Tailwind theme tokens for the warm handmade craft scrapbook palette
         tailwind.config = {
             theme: {
                 extend: {
@@ -38,7 +39,7 @@
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
@@ -53,7 +54,7 @@
         /* Classic Polaroid Scrapbook photo card */
         .polaroid-card {
             background: #ffffff;
-            padding: 14px 14px 22px 14px;
+            padding: 14px 14px 20px 14px;
             border: 1px solid #e8dfd2;
             border-radius: 3px;
             box-shadow: 0 8px 20px -8px rgba(46, 41, 37, 0.14);
@@ -62,11 +63,11 @@
         }
 
         .polaroid-card:nth-child(odd) {
-            transform: rotate(-1.3deg);
+            transform: rotate(-1.2deg);
         }
 
         .polaroid-card:nth-child(even) {
-            transform: rotate(1.3deg);
+            transform: rotate(1.2deg);
         }
 
         .polaroid-card:hover {
@@ -94,7 +95,7 @@
             transform: translateX(-50%) rotate(2deg);
         }
 
-        /* Subtle toast animation */
+        /* Subtle toast entrance animation */
         @keyframes fadeUp {
             from { opacity: 0; transform: translate(-50%, 10px); }
             to { opacity: 1; transform: translate(-50%, 0); }
@@ -103,7 +104,7 @@
             animation: fadeUp 0.22s ease forwards;
         }
 
-        /* Hide scrollbars cleanly where needed */
+        /* Hide scrollbars cleanly for horizontal category pills on mobile */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
@@ -121,7 +122,7 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                         <h1 id="galleryTitle" class="font-hand text-3xl sm:text-4xl font-bold text-craft-text leading-none">
-                            Pipe Cleaner Creations Gallery
+                            Pipe Cleaner Creations
                         </h1>
                         <!-- Edit Title/Bio Button (Owner only) -->
                         <button id="editProfileBtn" type="button" title="Edit gallery title & bio"
@@ -130,7 +131,7 @@
                         </button>
                     </div>
                     <p class="mt-0.5 text-xs sm:text-sm text-craft-muted truncate">
-                        <span id="galleryBio">Handmade fuzzy wire flowers &amp; whimsical keepsakes</span>
+                        <span id="galleryBio">Handmade fuzzy flowers, charms, and tiny keepsakes twisted with love.</span>
                         <span class="mx-1.5 text-craft-rose">&bull;</span>
                         <span id="headerCountLabel">0 creations</span>
                     </p>
@@ -162,7 +163,7 @@
         </div>
     </header>
 
-    <!-- Decorative Divider & Centered Category Filter Pills -->
+    <!-- Decorative Divider, Category Pills & Price Filter -->
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-2">
         <div class="flex items-center justify-center gap-3 mb-5 text-craft-muted/60">
             <span class="w-24 sm:w-32 h-px bg-craft-border"></span>
@@ -170,33 +171,54 @@
             <span class="w-24 sm:w-32 h-px bg-craft-border"></span>
         </div>
 
-        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 px-1" id="categoryFilters">
-            <button data-category="All" class="cat-pill active shrink-0 px-4 py-1.5 rounded-full text-sm font-bold transition-colors bg-craft-rose text-white whitespace-nowrap shadow-sm">
+        <!-- Category Filter Pills (justify-start on mobile prevents left-side clipping of "All") -->
+        <div id="categoryFilters" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 px-1">
+            <button type="button" data-category="All" class="cat-pill active shrink-0 px-4 py-1.5 rounded-full text-sm font-bold transition-colors bg-craft-rose text-white whitespace-nowrap shadow-sm">
                 All
             </button>
-            <button data-category="Flowers" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
+            <button type="button" data-category="Flowers" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
                 Flowers
             </button>
-            <button data-category="Bouquets" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
+            <button type="button" data-category="Bouquets" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
                 Bouquets
             </button>
-            <button data-category="Keychains" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
+            <button type="button" data-category="Keychains" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
                 Keychains
             </button>
-            <button data-category="Animals" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
+            <button type="button" data-category="Animals" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
                 Animals
             </button>
-            <button data-category="Decor" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
+            <button type="button" data-category="Decor" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-craft-surface text-craft-text hover:bg-craft-bg border border-craft-border whitespace-nowrap">
                 Decor
             </button>
+        </div>
+
+        <!-- Centered Price Filter Pill -->
+        <div class="flex items-center justify-center pt-2.5 pb-1">
+            <div class="relative inline-flex items-center">
+                <i class="fa-solid fa-tag text-craft-rose text-xs absolute left-4 pointer-events-none"></i>
+                <select id="priceFilterSelect" aria-label="Filter by price"
+                    class="appearance-none cursor-pointer pl-9 pr-9 py-2 rounded-full bg-craft-surface hover:bg-craft-bg border border-craft-border text-xs sm:text-sm font-bold text-craft-text shadow-sm focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose transition-colors">
+                    <option value="all">All Prices</option>
+                    <option value="under100">Under ₹100</option>
+                    <option value="100to250">₹100 – ₹250</option>
+                    <option value="above250">Above ₹250</option>
+                </select>
+                <i class="fa-solid fa-chevron-down text-craft-muted text-[10px] absolute right-4 pointer-events-none"></i>
+            </div>
         </div>
     </div>
 
     <!-- Main Gallery Grid -->
     <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pb-16">
-        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 sm:gap-9 pt-6">
-            <!-- Polaroid cards are rendered here -->
+        <!-- Loading State (shown only when cache is empty and cloud is still fetching) -->
+        <div id="loadingState" class="hidden text-center py-20 px-4">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full border-4 border-craft-border border-t-craft-rose animate-spin"></div>
+            <p class="text-sm font-semibold text-craft-muted">Loading creations...</p>
         </div>
+
+        <!-- Polaroid Cards Grid -->
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 sm:gap-9 pt-6"></div>
 
         <!-- Empty State -->
         <div id="emptyState" class="hidden text-center py-20 px-4">
@@ -204,7 +226,7 @@
                 <i class="fa-regular fa-images text-2xl"></i>
             </div>
             <h3 class="font-hand text-3xl font-bold text-craft-text">No creations here yet</h3>
-            <p class="text-sm text-craft-muted mt-1">Try another category, or log in as Owner to pin your first Polaroid!</p>
+            <p class="text-sm text-craft-muted mt-1">Try another category or price range, or log in as Owner to pin a Polaroid!</p>
         </div>
     </main>
 
@@ -230,7 +252,7 @@
             <i class="fa-solid fa-chevron-right"></i>
         </button>
 
-        <div class="bg-craft-surface rounded-sm p-3 sm:p-4 pb-6 max-w-2xl w-full shadow-2xl border border-craft-border">
+        <div class="bg-craft-surface rounded-sm p-3 sm:p-4 pb-6 max-w-2xl w-full shadow-2xl border border-craft-border max-h-[92vh] overflow-y-auto">
             <div class="w-full aspect-[4/3] bg-craft-bg overflow-hidden rounded-sm flex items-center justify-center">
                 <img id="lightboxImg" src="" alt="" class="w-full h-full object-contain bg-[#f7f2ea]">
             </div>
@@ -239,29 +261,40 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <h2 id="lightboxTitle" class="font-hand text-3xl font-bold text-craft-text leading-tight"></h2>
                         <span id="lightboxCategory" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-craft-bg text-craft-olive border border-craft-border"></span>
+                        <span id="lightboxPrice" class="hidden text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#fdf3f0] text-craft-rose border border-[#ecc9be]"></span>
                     </div>
                     <p id="lightboxDesc" class="text-sm text-craft-muted mt-1"></p>
                 </div>
-                <button id="deletePhotoBtn" type="button"
-                    class="owner-only hidden shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 text-xs font-bold transition-colors">
-                    <i class="fa-regular fa-trash-can"></i>
-                    <span>Delete</span>
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="editLightboxPhotoBtn" type="button"
+                        class="owner-only hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-craft-bg hover:bg-[#eae2d3] text-craft-text border border-craft-border text-xs font-bold transition-colors">
+                        <i class="fa-solid fa-pen"></i>
+                        <span>Edit</span>
+                    </button>
+                    <button id="deletePhotoBtn" type="button"
+                        class="owner-only hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 text-xs font-bold transition-colors">
+                        <i class="fa-regular fa-trash-can"></i>
+                        <span>Delete</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Add Photo Modal (Owner Only) -->
+    <!-- Add / Edit Photo Modal (Owner Only) -->
     <div id="addPhotoModal" class="hidden fixed inset-0 z-50 bg-[#2b241d]/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-craft-surface rounded-2xl border border-craft-border shadow-xl w-full max-w-md max-h-[92vh] overflow-y-auto p-6">
             <div class="flex items-center justify-between mb-5">
-                <h2 class="font-hand text-3xl font-bold text-craft-text">Pin a New Creation</h2>
+                <h2 id="addPhotoModalHeading" class="font-hand text-3xl font-bold text-craft-text">Pin a New Creation</h2>
                 <button id="closeAddModalBtn" type="button" class="w-8 h-8 rounded-full hover:bg-craft-bg text-craft-muted flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <form id="addPhotoForm" class="space-y-4">
+                <!-- Holds the Firestore doc ID when editing an existing photo -->
+                <input id="editingPhotoId" type="hidden" value="">
+
                 <!-- Photo Upload or URL -->
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-2">Photo *</label>
@@ -287,20 +320,27 @@
 
                 <div>
                     <label for="photoTitleInput" class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-1">Creation Title *</label>
-                    <input id="photoTitleInput" type="text" required placeholder="e.g., Red Hibiscus"
+                    <input id="photoTitleInput" type="text" required placeholder="e.g., Pink Pipe Cleaner Lotus"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text">
                 </div>
 
-                <div>
-                    <label for="photoCategoryInput" class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-1">Category *</label>
-                    <select id="photoCategoryInput"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text">
-                        <option value="Flowers">Flowers</option>
-                        <option value="Bouquets">Bouquets</option>
-                        <option value="Keychains">Keychains</option>
-                        <option value="Animals">Animals</option>
-                        <option value="Decor">Decor</option>
-                    </select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="photoCategoryInput" class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-1">Category *</label>
+                        <select id="photoCategoryInput"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text">
+                            <option value="Flowers">Flowers</option>
+                            <option value="Bouquets">Bouquets</option>
+                            <option value="Keychains">Keychains</option>
+                            <option value="Animals">Animals</option>
+                            <option value="Decor">Decor</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="photoPriceInput" class="block text-xs font-bold uppercase tracking-wider text-craft-muted mb-1">Price (₹)</label>
+                        <input id="photoPriceInput" type="number" min="0" step="1" placeholder="e.g., 150"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-craft-bg border border-craft-border focus:outline-none focus:ring-2 focus:ring-craft-rose/30 focus:border-craft-rose text-sm text-craft-text">
+                    </div>
                 </div>
 
                 <div>
@@ -310,7 +350,7 @@
                 </div>
 
                 <button type="submit" id="savePhotoBtn"
-                    class="w-full py-2.5 rounded-xl bg-craft-rose hover:bg-craft-roseDark text-white font-bold text-sm shadow-sm transition-colors">
+                    class="w-full py-2.5 rounded-xl bg-craft-rose hover:bg-craft-roseDark disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-sm transition-colors">
                     Save to Scrapbook
                 </button>
             </form>
@@ -371,7 +411,7 @@
         </div>
     </div>
 
-    <!-- Delete Confirmation Modal (replaces native confirm) -->
+    <!-- Delete Confirmation Modal (replaces native confirm()) -->
     <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-[#2b241d]/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-craft-surface rounded-2xl border border-craft-border shadow-xl w-full max-w-xs p-6 text-center">
             <div class="w-11 h-11 mx-auto mb-3 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600">
@@ -393,7 +433,7 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-craft-text text-craft-surface text-xs font-bold shadow-lg">
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-craft-text text-craft-surface text-xs font-bold shadow-lg whitespace-nowrap">
         <span id="toastMessage">Done!</span>
     </div>
 
@@ -406,6 +446,7 @@
             doc,
             addDoc,
             setDoc,
+            updateDoc,
             deleteDoc,
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -417,6 +458,8 @@
         ========================================================= */
         const OWNER_PIN = '1234';
         const STORAGE_KEY_OWNER = 'pipecleaner_gallery_is_owner_v1';
+        const STORAGE_KEY_PHOTOS_CACHE = 'pipecleaner_gallery_photos_cache_v1';
+        const STORAGE_KEY_PROFILE_CACHE = 'pipecleaner_gallery_profile_cache_v1';
 
         const firebaseConfig = {
             apiKey: "AIzaSyAj6hXayBORfIdHt2Gya3bcUHRUUktB96c",
@@ -442,17 +485,22 @@
         };
 
         /* =========================================================
-           2. APPLICATION STATE
+           2. APPLICATION STATE & INSTANT LOCAL CACHE
         ========================================================= */
         let photos = [];
         let profile = { ...DEFAULT_PROFILE };
         let activeCategory = 'All';
+        let activePriceFilter = 'all';
         let currentLightboxIndex = -1;
         let pendingDeleteId = null;
         let pendingUploadedDataUrl = '';
         let isOwner = false;
-        let currentUser = null;
+        let hasLoadedFromCloud = false;
+        let toastTimer = null;
 
+        /**
+         * Reads owner mode state from localStorage safely.
+         */
         function loadOwnerState() {
             try {
                 isOwner = localStorage.getItem(STORAGE_KEY_OWNER) === 'true';
@@ -461,58 +509,250 @@
             }
         }
 
-        async function initFirebase() {
+        /**
+         * Saves owner mode state to localStorage safely.
+         */
+        function saveOwnerState(flag) {
+            isOwner = flag;
             try {
-                const cred = await signInAnonymously(auth);
-                currentUser = cred.user;
-            } catch (err) {
-                console.warn('Anonymous auth not enabled; continuing without auth:', err.code);
-                currentUser = { uid: 'guest' };
+                if (flag) {
+                    localStorage.setItem(STORAGE_KEY_OWNER, 'true');
+                } else {
+                    localStorage.removeItem(STORAGE_KEY_OWNER);
+                }
+            } catch (e) {
+                console.warn('Could not persist owner state:', e);
             }
+            updateOwnerUI();
+            renderGallery();
+        }
 
-            // Listen for live profile updates (Title & Bio)
+        /**
+         * Loads cached photos and profile immediately so the gallery renders
+         * instantaneously before Firestore finishes syncing in the background.
+         */
+        function loadCache() {
+            try {
+                const cachedProfile = localStorage.getItem(STORAGE_KEY_PROFILE_CACHE);
+                if (cachedProfile) {
+                    profile = { ...DEFAULT_PROFILE, ...JSON.parse(cachedProfile) };
+                }
+                const cachedPhotos = localStorage.getItem(STORAGE_KEY_PHOTOS_CACHE);
+                if (cachedPhotos) {
+                    const parsed = JSON.parse(cachedPhotos);
+                    if (Array.isArray(parsed)) {
+                        photos = parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn('Cache read skipped:', e);
+            }
+        }
+
+        /**
+         * Persists latest gallery photos to localStorage (ignores quota errors).
+         */
+        function savePhotosCache(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY_PHOTOS_CACHE, JSON.stringify(list));
+            } catch (e) {
+                // Storage quota exceeded when many base64 photos exist; live Firestore still works.
+                console.warn('Photos cache skipped (storage full):', e);
+            }
+        }
+
+        /**
+         * Persists latest gallery profile to localStorage.
+         */
+        function saveProfileCache(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY_PROFILE_CACHE, JSON.stringify(data));
+            } catch (e) {
+                console.warn('Profile cache skipped:', e);
+            }
+        }
+
+        /**
+         * Connects Firestore live listeners immediately (without waiting for auth)
+         * and attempts anonymous sign-in in parallel for rules that require auth.
+         */
+        function initFirebase() {
+            // Attempt anonymous sign-in in parallel; gracefully continue if disabled in Console.
+            signInAnonymously(auth).catch((err) => {
+                console.warn('Anonymous auth not enabled; continuing without auth:', err.code);
+            });
+
+            // Live profile listener (Title & Bio)
             onSnapshot(profileDocRef, (snap) => {
                 if (snap.exists()) {
                     profile = { ...DEFAULT_PROFILE, ...snap.data() };
+                    saveProfileCache(profile);
                     renderProfile();
                 }
             }, (err) => {
                 console.error('Profile listener error:', err);
             });
 
-            // Listen for live photo updates across all devices
+            // Live photos listener (syncs across all devices automatically)
             onSnapshot(photosColRef, (snapshot) => {
                 const loaded = [];
                 snapshot.forEach((docSnap) => {
                     loaded.push({ id: docSnap.id, ...docSnap.data() });
                 });
-                // Sort newest first in memory (no composite index needed)
+                // Sort newest first in memory (no Firestore composite index required)
                 loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 photos = loaded;
+                hasLoadedFromCloud = true;
+                savePhotosCache(photos);
                 renderGallery();
             }, (err) => {
                 console.error('Photos listener error:', err);
+                hasLoadedFromCloud = true;
+                renderGallery();
                 showToast('Could not load photos from cloud.');
             });
         }
-        async function confirmDeletePhoto() {
-            if (!pendingDeleteId || !currentUser) return;
-            const idToDelete = pendingDeleteId;
-            try {
-                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'photos', idToDelete));
-                closeDeleteModal();
-                closeLightbox();
-                showToast('Photo deleted from cloud');
-            } catch (err) {
-                console.error('Delete error:', err);
-                showToast('Failed to delete photo. Check Firestore rules.');
+
+        /* =========================================================
+           3. UTILITY HELPERS
+        ========================================================= */
+
+        /**
+         * Escapes HTML special characters safely for text and attributes.
+         */
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /**
+         * Parses a price value into a non-negative number, or null if blank/invalid.
+         */
+        function parsePrice(val) {
+            if (val === null || val === undefined || val === '') return null;
+            const num = Number(val);
+            if (!Number.isFinite(num) || num < 0) return null;
+            return Math.round(num);
+        }
+
+        /**
+         * Formats a numeric price as Indian Rupees (e.g., ₹150).
+         */
+        function formatPrice(val) {
+            const num = parsePrice(val);
+            return num === null ? '' : `₹${num.toLocaleString('en-IN')}`;
+        }
+
+        /**
+         * Shows a temporary toast notification pill at the bottom of the screen.
+         */
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+            toast.classList.remove('hidden', 'toast-show');
+            // Force reflow to restart animation smoothly
+            void toast.offsetWidth;
+            toast.classList.add('toast-show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-show');
+            }, 2600);
+        }
+
+        /**
+         * Toggles visibility of owner-only controls and updates the Owner button label.
+         */
+        function updateOwnerUI() {
+            document.querySelectorAll('.owner-only').forEach((el) => {
+                el.classList.toggle('hidden', !isOwner);
+            });
+            const icon = document.getElementById('ownerAuthIcon');
+            const label = document.getElementById('ownerAuthLabel');
+            const btn = document.getElementById('ownerAuthBtn');
+            if (isOwner) {
+                icon.className = 'fa-solid fa-lock-open text-xs text-craft-rose';
+                label.textContent = 'Logout';
+                btn.title = 'Log out of owner mode';
+            } else {
+                icon.className = 'fa-solid fa-lock text-xs';
+                label.textContent = 'Owner';
+                btn.title = 'Owner login';
             }
         }
 
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str || '';
-            return div.innerHTML;
+        /**
+         * Returns the list of photos matching the active category and price filter.
+         */
+        function getFilteredPhotos() {
+            return photos.filter((photo) => {
+                // Category match
+                if (activeCategory !== 'All' && photo.category !== activeCategory) {
+                    return false;
+                }
+                // Price range match
+                if (activePriceFilter !== 'all') {
+                    const price = parsePrice(photo.price);
+                    if (price === null) return false;
+                    if (activePriceFilter === 'under100' && !(price < 100)) return false;
+                    if (activePriceFilter === '100to250' && !(price >= 100 && price <= 250)) return false;
+                    if (activePriceFilter === 'above250' && !(price > 250)) return false;
+                }
+                return true;
+            });
+        }
+
+        /**
+         * Compresses an uploaded image file to a lightweight JPEG Data URL
+         * so Firestore stays well within its 1MB document limit and pages load quickly.
+         */
+        function compressImage(file, maxWidth = 700, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Could not read the selected image file.'));
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Invalid image file.'));
+                    img.onload = () => {
+                        let targetW = img.width;
+                        let targetH = img.height;
+                        if (targetW > maxWidth) {
+                            targetH = Math.round((targetH * maxWidth) / targetW);
+                            targetW = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = targetW;
+                        canvas.height = targetH;
+                        const ctx = canvas.getContext('2d');
+                        // Fill white background so transparent PNGs convert cleanly to JPEG
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, targetW, targetH);
+                        ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        // Extra safeguard if still too heavy for Firestore
+                        if (dataUrl.length > 750000) {
+                            const scale = 500 / targetW;
+                            const smallCanvas = document.createElement('canvas');
+                            smallCanvas.width = Math.round(targetW * Math.min(scale, 1));
+                            smallCanvas.height = Math.round(targetH * Math.min(scale, 1));
+                            const sCtx = smallCanvas.getContext('2d');
+                            sCtx.fillStyle = '#ffffff';
+                            sCtx.fillRect(0, 0, smallCanvas.width, smallCanvas.height);
+                            sCtx.drawImage(img, 0, 0, smallCanvas.width, smallCanvas.height);
+                            dataUrl = smallCanvas.toDataURL('image/jpeg', 0.6);
+                        }
+                        resolve(dataUrl);
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
         }
 
         /* =========================================================
@@ -527,12 +767,21 @@
         function renderGallery() {
             const grid = document.getElementById('galleryGrid');
             const emptyState = document.getElementById('emptyState');
+            const loadingState = document.getElementById('loadingState');
             const filtered = getFilteredPhotos();
 
             const countText = `${photos.length} ${photos.length === 1 ? 'creation' : 'creations'}`;
             document.getElementById('photoCountLabel').textContent = countText;
-            const headerCount = document.getElementById('headerCountLabel');
-            if (headerCount) headerCount.textContent = countText;
+            document.getElementById('headerCountLabel').textContent = countText;
+
+            // Show spinner only on first visit before cloud replies when cache is empty
+            if (!hasLoadedFromCloud && photos.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.add('hidden');
+                loadingState.classList.remove('hidden');
+                return;
+            }
+            loadingState.classList.add('hidden');
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -552,16 +801,22 @@
 
             grid.innerHTML = filtered.map((photo, index) => {
                 const badgeClass = badgeColors[photo.category] || 'bg-craft-bg text-craft-muted border-craft-border';
+                const priceText = formatPrice(photo.price);
                 return `
                 <article class="polaroid-card cursor-pointer group" data-index="${index}">
                     <div class="washi-tape"></div>
 
-                    <!-- Owner-only quick delete button -->
                     ${isOwner ? `
-                        <button type="button" data-delete-id="${escapeHtml(photo.id)}" title="Delete photo"
-                            class="card-delete-btn absolute top-5 right-5 z-20 w-8 h-8 rounded-full bg-white/95 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 shadow-sm flex items-center justify-center transition-colors">
-                            <i class="fa-regular fa-trash-can text-xs"></i>
-                        </button>
+                        <div class="absolute top-5 right-5 z-20 flex items-center gap-1.5">
+                            <button type="button" data-edit-id="${escapeHtml(photo.id)}" title="Edit creation"
+                                class="card-edit-btn w-8 h-8 rounded-full bg-white/95 hover:bg-craft-rose text-craft-text hover:text-white border border-craft-border shadow-sm flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-pen text-[11px]"></i>
+                            </button>
+                            <button type="button" data-delete-id="${escapeHtml(photo.id)}" title="Delete photo"
+                                class="card-delete-btn w-8 h-8 rounded-full bg-white/95 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 shadow-sm flex items-center justify-center transition-colors">
+                                <i class="fa-regular fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
                     ` : ''}
 
                     <div class="w-full aspect-square bg-craft-bg overflow-hidden border border-[#ece4d8]">
@@ -579,35 +834,23 @@
                                 ${escapeHtml(photo.description)}
                             </p>
                         ` : ''}
-                        <span class="inline-block mt-2.5 px-3 py-0.5 rounded-full border text-[11px] font-bold ${badgeClass}">
-                            ${escapeHtml(photo.category)}
-                        </span>
+                        <div class="mt-2.5 flex items-center justify-center gap-1.5 flex-wrap">
+                            <span class="inline-block px-3 py-0.5 rounded-full border text-[11px] font-bold ${badgeClass}">
+                                ${escapeHtml(photo.category || 'Decor')}
+                            </span>
+                            ${priceText ? `
+                                <span class="inline-block px-3 py-0.5 rounded-full border border-[#ecc9be] bg-[#fdf3f0] text-craft-rose text-[11px] font-extrabold">
+                                    ${escapeHtml(priceText)}
+                                </span>
+                            ` : ''}
+                        </div>
                     </div>
-                </article>
-            `;
+                </article>`;
             }).join('');
-
-            // Card click -> open lightbox
-            grid.querySelectorAll('.polaroid-card').forEach(card => {
-                card.addEventListener('click', (e) => {
-                    if (e.target.closest('.card-delete-btn')) return;
-                    const idx = Number(card.getAttribute('data-index'));
-                    openLightbox(idx);
-                });
-            });
-
-            // Quick delete button click
-            grid.querySelectorAll('.card-delete-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const id = btn.getAttribute('data-delete-id');
-                    requestDeletePhoto(id);
-                });
-            });
         }
 
         /* =========================================================
-           5. LIGHTBOX CONTROLS
+           5. LIGHTBOX VIEWER
         ========================================================= */
         function openLightbox(index) {
             const filtered = getFilteredPhotos();
@@ -615,46 +858,110 @@
             currentLightboxIndex = index;
             const photo = filtered[index];
 
-            document.getElementById('lightboxImg').src = photo.image;
-            document.getElementById('lightboxImg').alt = photo.title;
-            document.getElementById('lightboxTitle').textContent = photo.title;
-            document.getElementById('lightboxCategory').textContent = photo.category;
+            document.getElementById('lightboxImg').src = photo.image || '';
+            document.getElementById('lightboxImg').alt = photo.title || 'Creation';
+            document.getElementById('lightboxTitle').textContent = photo.title || '';
+            document.getElementById('lightboxCategory').textContent = photo.category || 'Decor';
             document.getElementById('lightboxDesc').textContent = photo.description || '';
 
-            const deleteBtn = document.getElementById('deletePhotoBtn');
-            deleteBtn.style.display = isOwner ? 'inline-flex' : 'none';
-            deleteBtn.setAttribute('data-id', photo.id);
+            const priceEl = document.getElementById('lightboxPrice');
+            const priceText = formatPrice(photo.price);
+            if (priceText) {
+                priceEl.textContent = priceText;
+                priceEl.classList.remove('hidden');
+            } else {
+                priceEl.textContent = '';
+                priceEl.classList.add('hidden');
+            }
+
+            // Show/hide prev/next arrows if only 1 photo is visible
+            const hasMultiple = filtered.length > 1;
+            document.getElementById('prevPhotoBtn').classList.toggle('hidden', !hasMultiple);
+            document.getElementById('nextPhotoBtn').classList.toggle('hidden', !hasMultiple);
 
             document.getElementById('lightboxModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+            document.body.classList.add('overflow-hidden');
         }
 
         function closeLightbox() {
             document.getElementById('lightboxModal').classList.add('hidden');
-            document.body.style.overflow = '';
+            document.body.classList.remove('overflow-hidden');
             currentLightboxIndex = -1;
         }
 
-        function showPrevPhoto() {
+        function stepLightbox(delta) {
             const filtered = getFilteredPhotos();
             if (filtered.length === 0) return;
-            const nextIdx = (currentLightboxIndex - 1 + filtered.length) % filtered.length;
-            openLightbox(nextIdx);
-        }
-
-        function showNextPhoto() {
-            const filtered = getFilteredPhotos();
-            if (filtered.length === 0) return;
-            const nextIdx = (currentLightboxIndex + 1) % filtered.length;
-            openLightbox(nextIdx);
+            const nextIndex = (currentLightboxIndex + delta + filtered.length) % filtered.length;
+            openLightbox(nextIndex);
         }
 
         /* =========================================================
-           6. DELETE FLOW (Custom Modal, No native confirm)
+           6. ADD / EDIT PHOTO MODAL
         ========================================================= */
-        function requestDeletePhoto(id) {
-            if (!isOwner || !id) return;
-            pendingDeleteId = id;
+        function setUploadPreview(src) {
+            const preview = document.getElementById('uploadPreview');
+            const placeholder = document.getElementById('uploadPlaceholder');
+            if (src) {
+                preview.src = src;
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            } else {
+                preview.src = '';
+                preview.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        function openAddModal() {
+            document.getElementById('addPhotoForm').reset();
+            document.getElementById('editingPhotoId').value = '';
+            document.getElementById('photoFileInput').value = '';
+            pendingUploadedDataUrl = '';
+            setUploadPreview('');
+            document.getElementById('addPhotoModalHeading').textContent = 'Pin a New Creation';
+            document.getElementById('savePhotoBtn').textContent = 'Save to Scrapbook';
+            document.getElementById('savePhotoBtn').disabled = false;
+            document.getElementById('addPhotoModal').classList.remove('hidden');
+        }
+
+        function openEditPhotoModal(photoId) {
+            const photo = photos.find((p) => p.id === photoId);
+            if (!photo) return;
+
+            document.getElementById('addPhotoForm').reset();
+            document.getElementById('editingPhotoId').value = photo.id;
+            document.getElementById('photoFileInput').value = '';
+            document.getElementById('photoTitleInput').value = photo.title || '';
+            document.getElementById('photoCategoryInput').value = photo.category || 'Flowers';
+            document.getElementById('photoPriceInput').value = parsePrice(photo.price) ?? '';
+            document.getElementById('photoDescInput').value = photo.description || '';
+
+            const existingImg = photo.image || '';
+            if (existingImg.startsWith('data:image/')) {
+                pendingUploadedDataUrl = existingImg;
+                document.getElementById('photoUrlInput').value = '';
+            } else {
+                pendingUploadedDataUrl = '';
+                document.getElementById('photoUrlInput').value = existingImg;
+            }
+            setUploadPreview(existingImg);
+
+            document.getElementById('addPhotoModalHeading').textContent = 'Edit Creation';
+            document.getElementById('savePhotoBtn').textContent = 'Update Creation';
+            document.getElementById('savePhotoBtn').disabled = false;
+            document.getElementById('addPhotoModal').classList.remove('hidden');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addPhotoModal').classList.add('hidden');
+        }
+
+        /* =========================================================
+           7. DELETE CONFIRMATION MODAL
+        ========================================================= */
+        function openDeleteModal(photoId) {
+            pendingDeleteId = photoId;
             document.getElementById('deleteConfirmModal').classList.remove('hidden');
         }
 
@@ -663,101 +970,114 @@
             document.getElementById('deleteConfirmModal').classList.add('hidden');
         }
 
-        function getFilteredPhotos() {
-            if (activeCategory === 'All') return photos;
-            return photos.filter(p => p.category === activeCategory);
-        }
-
-        function updateOwnerUI() {
-            const ownerOnlyEls = document.querySelectorAll('.owner-only');
-            ownerOnlyEls.forEach(el => {
-                el.classList.toggle('hidden', !isOwner);
-            });
-            const icon = document.getElementById('ownerAuthIcon');
-            const label = document.getElementById('ownerAuthLabel');
-            if (isOwner) {
-                icon.className = 'fa-solid fa-lock-open text-xs text-craft-rose';
-                label.textContent = 'Logout';
-            } else {
-                icon.className = 'fa-solid fa-lock text-xs';
-                label.textContent = 'Owner';
+        async function confirmDeletePhoto() {
+            if (!pendingDeleteId) return;
+            const idToDelete = pendingDeleteId;
+            const confirmBtn = document.getElementById('confirmDeleteBtn');
+            confirmBtn.disabled = true;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'photos', idToDelete));
+                closeDeleteModal();
+                closeLightbox();
+                showToast('Photo deleted from cloud');
+            } catch (err) {
+                console.error('Delete error:', err);
+                showToast('Failed to delete photo. Check Firestore rules.');
+            } finally {
+                confirmBtn.disabled = false;
             }
-            renderGallery();
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const msgEl = document.getElementById('toastMessage');
-            msgEl.textContent = message;
-            toast.classList.remove('hidden');
-            toast.classList.add('toast-show');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('toast-show');
-            }, 2600);
-        }
-
-        function compressImage(file, maxWidth = 900, quality = 0.78) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        let w = img.width;
-                        let h = img.height;
-                        if (w > maxWidth) {
-                            h = Math.round((h * maxWidth) / w);
-                            w = maxWidth;
-                        }
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, w, h);
-                        resolve(canvas.toDataURL('image/jpeg', quality));
-                    };
-                    img.onerror = reject;
-                    img.src = ev.target.result;
-                };
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
         }
 
         /* =========================================================
-           7. EVENT LISTENERS
+           8. EVENT LISTENERS
         ========================================================= */
-        // Category filter pills
-        document.querySelectorAll('.cat-pill').forEach(pill => {
-            pill.addEventListener('click', () => {
-                activeCategory = pill.getAttribute('data-category');
-                document.querySelectorAll('.cat-pill').forEach(p => {
-                    const isActive = p.getAttribute('data-category') === activeCategory;
-                    p.classList.toggle('active', isActive);
-                    p.classList.toggle('bg-craft-rose', isActive);
-                    p.classList.toggle('text-white', isActive);
-                    p.classList.toggle('font-bold', isActive);
-                    p.classList.toggle('shadow-sm', isActive);
-                    p.classList.toggle('bg-craft-surface', !isActive);
-                    p.classList.toggle('text-craft-text', !isActive);
-                    p.classList.toggle('hover:bg-craft-bg', !isActive);
-                    p.classList.toggle('border', !isActive);
-                    p.classList.toggle('border-craft-border', !isActive);
-                    p.classList.toggle('font-semibold', !isActive);
-                });
-                renderGallery();
+
+        // Category Filter Pills
+        document.getElementById('categoryFilters').addEventListener('click', (e) => {
+            const pill = e.target.closest('.cat-pill');
+            if (!pill) return;
+            activeCategory = pill.dataset.category;
+            document.querySelectorAll('.cat-pill').forEach((btn) => {
+                const isActive = btn === pill;
+                btn.classList.toggle('active', isActive);
+                btn.classList.toggle('bg-craft-rose', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('font-bold', isActive);
+                btn.classList.toggle('shadow-sm', isActive);
+                btn.classList.toggle('bg-craft-surface', !isActive);
+                btn.classList.toggle('text-craft-text', !isActive);
+                btn.classList.toggle('font-semibold', !isActive);
+                btn.classList.toggle('border', !isActive);
+                btn.classList.toggle('border-craft-border', !isActive);
             });
+            renderGallery();
         });
 
-        // Share Link button
+        // Price Filter Dropdown
+        document.getElementById('priceFilterSelect').addEventListener('change', (e) => {
+            activePriceFilter = e.target.value;
+            renderGallery();
+        });
+
+        // Gallery Card Clicks (Lightbox, Quick Edit, Quick Delete)
+        document.getElementById('galleryGrid').addEventListener('click', (e) => {
+            const editBtn = e.target.closest('.card-edit-btn');
+            if (editBtn) {
+                e.stopPropagation();
+                openEditPhotoModal(editBtn.dataset.editId);
+                return;
+            }
+            const deleteBtn = e.target.closest('.card-delete-btn');
+            if (deleteBtn) {
+                e.stopPropagation();
+                openDeleteModal(deleteBtn.dataset.deleteId);
+                return;
+            }
+            const card = e.target.closest('.polaroid-card');
+            if (card) {
+                openLightbox(Number(card.dataset.index));
+            }
+        });
+
+        // Lightbox Controls
+        document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+        document.getElementById('prevPhotoBtn').addEventListener('click', () => stepLightbox(-1));
+        document.getElementById('nextPhotoBtn').addEventListener('click', () => stepLightbox(1));
+        document.getElementById('lightboxModal').addEventListener('click', (e) => {
+            if (e.target.id === 'lightboxModal') closeLightbox();
+        });
+
+        document.getElementById('editLightboxPhotoBtn').addEventListener('click', () => {
+            const filtered = getFilteredPhotos();
+            const photo = filtered[currentLightboxIndex];
+            if (!photo) return;
+            closeLightbox();
+            openEditPhotoModal(photo.id);
+        });
+
+        document.getElementById('deletePhotoBtn').addEventListener('click', () => {
+            const filtered = getFilteredPhotos();
+            const photo = filtered[currentLightboxIndex];
+            if (!photo) return;
+            openDeleteModal(photo.id);
+        });
+
+        // Keyboard navigation inside Lightbox
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightboxModal').classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        // Share Link Button
         document.getElementById('shareLinkBtn').addEventListener('click', async () => {
             const url = window.location.href;
             try {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     await navigator.clipboard.writeText(url);
                 } else {
-                    const temp = document.createElement('input');
+                    const temp = document.createElement('textarea');
                     temp.value = url;
                     document.body.appendChild(temp);
                     temp.select();
@@ -766,187 +1086,180 @@
                 }
                 showToast('Gallery link copied!');
             } catch (err) {
+                console.warn('Clipboard copy failed:', err);
                 showToast('Copy the URL from your browser bar to share.');
             }
         });
 
-        // Owner Login / Logout button
+        // Owner Login / Logout
         document.getElementById('ownerAuthBtn').addEventListener('click', () => {
             if (isOwner) {
-                isOwner = false;
-                try { localStorage.removeItem(STORAGE_KEY_OWNER); } catch (err) {}
-                updateOwnerUI();
-                showToast('Logged out of Owner Mode');
+                saveOwnerState(false);
+                showToast('Logged out of owner mode');
             } else {
                 document.getElementById('ownerPinInput').value = '';
                 document.getElementById('ownerPinError').classList.add('hidden');
                 document.getElementById('ownerLoginModal').classList.remove('hidden');
-                setTimeout(() => document.getElementById('ownerPinInput').focus(), 100);
+                setTimeout(() => document.getElementById('ownerPinInput').focus(), 50);
             }
         });
 
         document.getElementById('cancelOwnerLoginBtn').addEventListener('click', () => {
             document.getElementById('ownerLoginModal').classList.add('hidden');
         });
+        document.getElementById('ownerLoginModal').addEventListener('click', (e) => {
+            if (e.target.id === 'ownerLoginModal') {
+                document.getElementById('ownerLoginModal').classList.add('hidden');
+            }
+        });
 
         document.getElementById('ownerLoginForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const entered = document.getElementById('ownerPinInput').value.trim();
-            if (entered === OWNER_PIN) {
-                isOwner = true;
-                try { localStorage.setItem(STORAGE_KEY_OWNER, 'true'); } catch (err) {}
+            const pin = document.getElementById('ownerPinInput').value.trim();
+            if (pin === OWNER_PIN) {
+                saveOwnerState(true);
                 document.getElementById('ownerLoginModal').classList.add('hidden');
-                updateOwnerUI();
-                showToast('Owner Mode unlocked!');
+                showToast('Owner mode unlocked!');
             } else {
                 document.getElementById('ownerPinError').classList.remove('hidden');
             }
         });
 
-        // Add Photo Modal
-        document.getElementById('openAddModalBtn').addEventListener('click', () => {
-            pendingUploadedDataUrl = '';
-            document.getElementById('addPhotoForm').reset();
-            document.getElementById('uploadPreview').classList.add('hidden');
-            document.getElementById('uploadPlaceholder').classList.remove('hidden');
-            document.getElementById('addPhotoModal').classList.remove('hidden');
+        // Add / Edit Photo Modal Triggers
+        document.getElementById('openAddModalBtn').addEventListener('click', openAddModal);
+        document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+        document.getElementById('addPhotoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'addPhotoModal') closeAddModal();
         });
 
-        document.getElementById('closeAddModalBtn').addEventListener('click', () => {
-            document.getElementById('addPhotoModal').classList.add('hidden');
-        });
-
+        // Compress and preview selected file upload
         document.getElementById('photoFileInput').addEventListener('change', async (e) => {
-            const file = e.target.files[0];
+            const file = e.target.files?.[0];
             if (!file) return;
             try {
-                pendingUploadedDataUrl = await compressImage(file);
-                const preview = document.getElementById('uploadPreview');
-                preview.src = pendingUploadedDataUrl;
-                preview.classList.remove('hidden');
-                document.getElementById('uploadPlaceholder').classList.add('hidden');
+                const compressed = await compressImage(file, 700, 0.72);
+                pendingUploadedDataUrl = compressed;
+                document.getElementById('photoUrlInput').value = '';
+                setUploadPreview(compressed);
             } catch (err) {
-                showToast('Could not read that image.');
+                console.error('Image compression failed:', err);
+                showToast('Could not process that image. Try another file.');
             }
         });
 
+        // Live preview when pasting an Image URL
+        document.getElementById('photoUrlInput').addEventListener('input', (e) => {
+            const url = e.target.value.trim();
+            if (url) {
+                pendingUploadedDataUrl = '';
+                setUploadPreview(url);
+            } else if (!pendingUploadedDataUrl) {
+                setUploadPreview('');
+            }
+        });
+
+        // Submit Add / Edit Photo Form
         document.getElementById('addPhotoForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!currentUser) {
-                showToast('Connecting to cloud, please wait a second...');
+            const editingId = document.getElementById('editingPhotoId').value.trim();
+            const urlVal = document.getElementById('photoUrlInput').value.trim();
+            const image = pendingUploadedDataUrl || urlVal;
+            const title = document.getElementById('photoTitleInput').value.trim();
+            const category = document.getElementById('photoCategoryInput').value;
+            const rawPrice = document.getElementById('photoPriceInput').value.trim();
+            const price = parsePrice(rawPrice);
+            const description = document.getElementById('photoDescInput').value.trim();
+
+            if (!image) {
+                showToast('Please upload a photo or paste an image URL.');
                 return;
             }
-
-            const urlInput = document.getElementById('photoUrlInput').value.trim();
-            const imageSrc = pendingUploadedDataUrl || urlInput;
-
-            if (!imageSrc) {
-                showToast('Please upload a photo or paste an image URL.');
+            if (!title) {
+                showToast('Please enter a creation title.');
                 return;
             }
 
             const saveBtn = document.getElementById('savePhotoBtn');
             saveBtn.disabled = true;
-            saveBtn.textContent = 'Saving...';
-
-            const newPhoto = {
-                title: document.getElementById('photoTitleInput').value.trim(),
-                category: document.getElementById('photoCategoryInput').value,
-                description: document.getElementById('photoDescInput').value.trim(),
-                image: imageSrc,
-                createdAt: Date.now()
-            };
+            saveBtn.textContent = editingId ? 'Updating...' : 'Saving...';
 
             try {
-                await addDoc(photosColRef, newPhoto);
-                document.getElementById('addPhotoModal').classList.add('hidden');
-                activeCategory = 'All';
-                document.querySelectorAll('.cat-pill').forEach(p => {
-                    const isAll = p.getAttribute('data-category') === 'All';
-                    p.classList.toggle('active', isAll);
-                    p.classList.toggle('bg-craft-rose', isAll);
-                    p.classList.toggle('text-white', isAll);
-                    p.classList.toggle('font-bold', isAll);
-                    p.classList.toggle('shadow-sm', isAll);
-                    p.classList.toggle('bg-craft-surface', !isAll);
-                    p.classList.toggle('text-craft-text', !isAll);
-                    p.classList.toggle('hover:bg-craft-bg', !isAll);
-                    p.classList.toggle('border', !isAll);
-                    p.classList.toggle('border-craft-border', !isAll);
-                    p.classList.toggle('font-semibold', !isAll);
-                });
-                showToast('Creation saved to cloud!');
+                if (editingId) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'photos', editingId), {
+                        title,
+                        category,
+                        price,
+                        description,
+                        image,
+                        updatedAt: Date.now()
+                    });
+                    showToast('Creation updated!');
+                } else {
+                    await addDoc(photosColRef, {
+                        title,
+                        category,
+                        price,
+                        description,
+                        image,
+                        createdAt: Date.now()
+                    });
+                    showToast('Pinned to gallery!');
+                }
+                closeAddModal();
             } catch (err) {
-                console.error('Upload error:', err);
-                showToast('Failed to save photo. Try a smaller image or check Firestore rules.');
+                console.error('Save photo error:', err);
+                showToast('Failed to save. Check Firestore rules or image size.');
             } finally {
                 saveBtn.disabled = false;
-                saveBtn.textContent = 'Save to Scrapbook';
+                saveBtn.textContent = editingId ? 'Update Creation' : 'Save to Scrapbook';
             }
         });
 
-        // Edit Profile Modal
+        // Edit Title & Bio Modal
         document.getElementById('editProfileBtn').addEventListener('click', () => {
             document.getElementById('editTitleInput').value = profile.title;
             document.getElementById('editBioInput').value = profile.bio;
             document.getElementById('editProfileModal').classList.remove('hidden');
         });
-
         document.getElementById('closeEditProfileBtn').addEventListener('click', () => {
             document.getElementById('editProfileModal').classList.add('hidden');
+        });
+        document.getElementById('editProfileModal').addEventListener('click', (e) => {
+            if (e.target.id === 'editProfileModal') {
+                document.getElementById('editProfileModal').classList.add('hidden');
+            }
         });
 
         document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!currentUser) {
-                showToast('Connecting to cloud, please wait a second...');
-                return;
-            }
-            const updatedProfile = {
-                title: document.getElementById('editTitleInput').value.trim() || DEFAULT_PROFILE.title,
-                bio: document.getElementById('editBioInput').value.trim()
-            };
+            const newTitle = document.getElementById('editTitleInput').value.trim();
+            const newBio = document.getElementById('editBioInput').value.trim();
+            if (!newTitle) return;
             try {
-                await setDoc(profileDocRef, updatedProfile, { merge: true });
+                await setDoc(profileDocRef, { title: newTitle, bio: newBio }, { merge: true });
                 document.getElementById('editProfileModal').classList.add('hidden');
                 showToast('Gallery details updated!');
             } catch (err) {
                 console.error('Profile save error:', err);
-                showToast('Failed to update gallery details.');
+                showToast('Failed to save gallery details.');
             }
         });
 
-        // Lightbox controls
-        document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
-        document.getElementById('prevPhotoBtn').addEventListener('click', showPrevPhoto);
-        document.getElementById('nextPhotoBtn').addEventListener('click', showNextPhoto);
-        document.getElementById('deletePhotoBtn').addEventListener('click', () => {
-            const id = document.getElementById('deletePhotoBtn').getAttribute('data-id');
-            requestDeletePhoto(id);
-        });
-
-        document.getElementById('lightboxModal').addEventListener('click', (e) => {
-            if (e.target.id === 'lightboxModal') closeLightbox();
-        });
-
-        // Delete confirm modal buttons
+        // Delete Confirmation Controls
         document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
         document.getElementById('confirmDeleteBtn').addEventListener('click', confirmDeletePhoto);
-
-        // Keyboard navigation for lightbox
-        document.addEventListener('keydown', (e) => {
-            if (document.getElementById('lightboxModal').classList.contains('hidden')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') showPrevPhoto();
-            if (e.key === 'ArrowRight') showNextPhoto();
+        document.getElementById('deleteConfirmModal').addEventListener('click', (e) => {
+            if (e.target.id === 'deleteConfirmModal') closeDeleteModal();
         });
 
         /* =========================================================
-           8. INITIALIZE APP
+           9. INITIAL BOOT
         ========================================================= */
         loadOwnerState();
-        renderProfile();
+        loadCache();
         updateOwnerUI();
+        renderProfile();
+        renderGallery();
         initFirebase();
     </script>
 </body>

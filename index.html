@@ -107,6 +107,11 @@
         /* Hide scrollbars cleanly for horizontal category pills on mobile */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Prevent mobile tap highlight flash on category pills */
+        .cat-pill {
+            -webkit-tap-highlight-color: transparent;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1006,6 +1011,7 @@
                 btn.classList.toggle('shadow-sm', isActive);
                 btn.classList.toggle('bg-craft-surface', !isActive);
                 btn.classList.toggle('text-craft-text', !isActive);
+                btn.classList.toggle('hover:bg-craft-bg', !isActive);
                 btn.classList.toggle('font-semibold', !isActive);
                 btn.classList.toggle('border', !isActive);
                 btn.classList.toggle('border-craft-border', !isActive);
